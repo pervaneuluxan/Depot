@@ -1,13 +1,23 @@
-import { PageIntro } from '../components/layout/Chrome';
+import { PageIntro, PageSkeleton } from '../components/layout/Chrome';
 import { useApi, useTitle } from '../utils/hooks';
 import { getPage, getPostsByType } from '../utils/Models';
+import Picture from '../components/Picture';
 
 export default function About() {
   const page = useApi(() => getPage('about'), []);
   const story = useApi(() => getPostsByType('about-tab'), []);
   const team = useApi(() => getPostsByType('team-member'), []);
   const quotes = useApi(() => getPostsByType('testimonial'), []);
-  useTitle('About');
+  useTitle('About', page.data?.content);
+
+  // Hold the page until its intro is in, so the text doesn't push the page down when it arrives.
+  if ([page].some((part) => part.loading && !part.data)) {
+    return (
+      <div className="wrap page">
+        <PageSkeleton />
+      </div>
+    );
+  }
 
   return (
     <div className="wrap page">
@@ -15,7 +25,13 @@ export default function About() {
 
       <section className="about-story">
         {page.data?.featured && (
-          <img src={page.data.featured} alt="" className="about-image" width="1000" height="1500" />
+          <Picture
+            src={page.data.featured}
+            className="about-image"
+            sizes="(max-width: 760px) 100vw, 540px"
+            loading="eager"
+            fetchPriority="high"
+          />
         )}
         <div className="about-points">
           {(story.data?.data ?? []).map((item) => (
@@ -33,7 +49,7 @@ export default function About() {
           <ul className="team">
             {team.data.data.map((person) => (
               <li key={person.id}>
-                <img src={person.featured} alt="" loading="lazy" width="800" height="697" />
+                <Picture src={person.featured} sizes="(max-width: 520px) 100vw, 320px" />
                 <h3 className="piece-title">{person.title}</h3>
                 <p className="caption">{person.metas.profession}</p>
               </li>

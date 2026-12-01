@@ -7,7 +7,9 @@ import { useLanguage } from '../context/LanguageContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useApi, useTitle } from '../utils/hooks';
 import { getPostBySlug, getPostsByType } from '../utils/Models';
+import { roomOf } from '../utils/rooms';
 import NotFound from './NotFound';
+import Picture from '../components/Picture';
 
 export default function Product() {
   const { item_link } = useParams();
@@ -29,14 +31,24 @@ export default function Product() {
       category
         ? getPostsByType('product', { limit: 4, category: category.slug, sort: 'popular' })
         : Promise.resolve({ data: { data: [] } }),
-    [category?.slug]
+    [category?.slug],
   );
 
-  useTitle(product?.title);
+  useTitle(product?.title, product?.excerpt);
 
   if (notFound || (product && product.type !== 'product')) return <NotFound />;
-  if (error) return <div className="wrap"><LoadError /></div>;
-  if (loading || !product) return <div className="wrap"><Loading /></div>;
+  if (error)
+    return (
+      <div className="wrap">
+        <LoadError />
+      </div>
+    );
+  if (loading || !product)
+    return (
+      <div className="wrap">
+        <Loading />
+      </div>
+    );
 
   const { metas } = product;
   const images = [product.featured, ...(metas.images ?? [])].filter(Boolean);
@@ -73,17 +85,23 @@ export default function Product() {
         </ol>
       </nav>
 
-      <div className="exhibit">
+      <div className="exhibit" data-room={roomOf(product)}>
         <div className="exhibit-media">
           <div className="exhibit-image">
-            <img src={images[activeImage]} alt={product.title} width="1125" height="1125" />
+            <Picture
+              src={images[activeImage]}
+              alt={product.title}
+              sizes="(max-width: 860px) 100vw, 760px"
+              loading="eager"
+              fetchPriority="high"
+            />
           </div>
           {images.length > 1 && (
             <ul className="exhibit-thumbs">
               {images.map((src, i) => (
                 <li key={src}>
                   <button type="button" aria-pressed={i === activeImage} onClick={() => setActiveImage(i)}>
-                    <img src={src} alt={`View ${i + 1}`} />
+                    <Picture src={src} alt={`View ${i + 1}`} sizes="76px" />
                   </button>
                 </li>
               ))}
@@ -92,6 +110,7 @@ export default function Product() {
         </div>
 
         <div className="exhibit-label">
+          {category && <span className="exhibit-room">{category.title}</span>}
           <h1 className="title">{product.title}</h1>
           <p className="exhibit-price">
             <Price item={product} />
@@ -164,7 +183,7 @@ export default function Product() {
           </div>
           <div className="grid">
             {relatedItems.map((item) => (
-              <ProductCard key={item.id} item={item} />
+              <ProductCard key={item.id} item={item} showRoom={false} />
             ))}
           </div>
         </section>

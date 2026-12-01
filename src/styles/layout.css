@@ -4,13 +4,15 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--wall);
+  background: color-mix(in srgb, var(--ground) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .site-header .wrap {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
   height: 76px;
 }
 
@@ -21,120 +23,162 @@
 
 .logo {
   display: inline-flex;
-  align-items: flex-end;
-  gap: 9px;
+  align-items: center;
+  gap: 10px;
   line-height: 1;
 }
 
 .logo-mark {
-  width: 20px;
-  height: 25px;
   flex: none;
-  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  width: 28px;
+  height: 28px;
 }
 
-.logo-mark circle {
-  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+/* The four rooms turn a quarter on hover. */
+.logo-mark {
+  transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
-.wordmark:hover .logo-mark circle {
-  transform: translateY(-2px);
+.wordmark:hover .logo-mark {
+  transform: rotate(90deg);
 }
 
 .logo-word {
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 0.82;
-}
-
-.footer-logo {
-  display: inline-flex;
-  margin-bottom: var(--space-4);
-  color: var(--wall);
-}
-
-.footer-logo:hover {
-  border-bottom: 0 !important;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
 }
 
 .main-nav {
   display: flex;
-  gap: var(--space-3);
+  gap: 4px;
   margin-right: auto;
+  margin-left: var(--space-2);
   font-size: var(--t-label);
+  font-weight: 500;
 }
 
-.main-nav a,
-.header-tools a {
-  border-bottom: 1px solid transparent;
-  padding-bottom: 1px;
+.main-nav a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: background-color 0.15s;
 }
 
-.main-nav a:hover,
-.header-tools a:hover {
-  color: var(--caption);
+.main-nav a:hover {
+  background: #e6e7e0;
 }
 
 .main-nav a.active {
-  border-bottom-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
 }
 
 .header-tools {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 6px;
   font-size: var(--t-label);
+  font-weight: 500;
 }
 
+.saved-link,
 .cart-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.45em;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  transition: background-color 0.15s;
+}
+
+.saved-link:hover {
+  background: #e6e7e0;
+}
+
+.saved-link svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.cart-link {
+  padding-right: 8px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.cart-link:hover {
+  background: var(--seating);
 }
 
 .count {
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
-  color: var(--caption);
 }
 
 .cart-count {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: 10px;
-  background: var(--dot);
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 600;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--lighting);
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
+.cart-link:not(:has(.cart-count)) {
+  padding-right: 16px;
+}
+
 .lang-select {
-  min-height: 32px;
-  padding: 0 16px 0 0;
+  min-height: 42px;
+  padding: 0 26px 0 12px;
   border: 0;
+  border-radius: 999px;
   appearance: none;
-  background: linear-gradient(45deg, transparent 50%, var(--caption) 50%) right 5px center / 5px 5px no-repeat,
-    linear-gradient(-45deg, transparent 50%, var(--caption) 50%) right 1px center / 5px 5px no-repeat;
-  color: var(--caption);
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1.5l4 4 4-4' fill='none' stroke='%235f6168' stroke-width='1.6'/%3E%3C/svg%3E")
+    right 10px center / 10px 7px no-repeat;
+  color: var(--muted);
   font-size: var(--t-small);
+  font-weight: 600;
 }
 
-.menu-button {
-  display: none;
+.lang-select:hover {
+  background-color: #e6e7e0;
 }
 
-.mobile-nav {
-  display: none;
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  margin-left: 4px;
+  padding: 0 18px 0 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  font-size: var(--t-label);
+  font-weight: 600;
+  transition: background-color 0.15s, color 0.15s;
 }
 
-@media (max-width: 860px) {
+.menu-toggle:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+@media (max-width: 900px) {
   .site-header .wrap {
-    gap: var(--space-2);
+    gap: var(--space-1);
     height: 64px;
   }
   .main-nav,
@@ -145,51 +189,112 @@
   .wordmark {
     margin-right: auto;
   }
-  .menu-button {
-    display: inline-block;
-    font-size: var(--t-label);
-  }
-  .mobile-nav {
-    position: fixed;
-    inset: 64px 0 0;
-    z-index: 19;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    padding: var(--space-4) var(--gutter);
-    background: var(--wall);
-    overflow-y: auto;
-  }
-  .mobile-nav[hidden] {
-    display: none;
-  }
-  .mobile-nav ul {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    font-size: var(--t-h3);
-    font-weight: 300;
-    letter-spacing: -0.02em;
-  }
-  .mobile-nav .secondary {
-    font-size: var(--t-body);
-    font-weight: 400;
-    letter-spacing: 0;
-  }
 }
 
 /* ---------- footer ---------- */
 
 .site-footer {
   margin-top: var(--space-6);
-  padding-block: var(--space-5) var(--space-4);
+  padding-block: 0 var(--space-4);
   background: var(--ink);
-  color: var(--wall);
+  color: #fff;
+}
+
+/* ---------- footer: room doors ----------
+   One arched doorway per room, in the room's colour, with one of its pieces
+   showing through. On hover the door lifts and the piece turns to face you. */
+
+.doors {
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid #2c2e34;
+}
+
+.doors-title {
+  margin-bottom: var(--space-4);
+  font-size: var(--t-h2);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.doors-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 24px);
+}
+
+.door {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.door-frame {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0 14% 14%;
+  border-radius: 999px 999px 16px 16px;
+  background: var(--room);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1.2);
+}
+
+.door-frame img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #f3f3f3;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.45);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.2);
+}
+
+.door:hover .door-frame,
+.door:focus-visible .door-frame {
+  transform: translateY(-10px);
+}
+
+.door:hover .door-frame img {
+  transform: rotate(-8deg) scale(1.04);
+}
+
+.door-name {
+  margin-top: var(--space-2);
+  font-size: var(--t-lead);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.door-count {
+  color: #8b8d94;
+  font-size: var(--t-label);
+}
+
+.site-footer .door:hover {
+  text-decoration: none;
+}
+
+.door:hover .door-name {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.door:focus-visible {
+  outline-color: #fff;
+}
+
+.site-footer .wrap {
+  padding-top: var(--space-5);
 }
 
 .site-footer a:hover {
-  color: #fff;
-  border-bottom: 1px solid currentColor;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .footer-grid {
@@ -198,28 +303,43 @@
   gap: var(--space-4);
 }
 
+.footer-logo {
+  display: inline-flex;
+  margin-bottom: var(--space-3);
+}
+
+.footer-logo .logo-word {
+  font-size: 2.5rem;
+}
+
+.footer-logo .logo-mark {
+  width: 36px;
+  height: 36px;
+}
+
 .footer-visit p {
   max-width: 22em;
-  color: #b9b7b1;
+  color: #b5b7bd;
 }
 
 .footer-visit .footer-logo + p {
-  margin-bottom: var(--space-2);
-  color: var(--wall);
+  margin-bottom: var(--space-1);
+  color: #fff;
   font-size: var(--t-lead);
+  line-height: 1.35;
 }
 
 .footer-col h2 {
   margin-bottom: var(--space-2);
   font-size: var(--t-label);
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .footer-col ul {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  color: #b9b7b1;
+  gap: 8px;
+  color: #b5b7bd;
   font-size: var(--t-label);
 }
 
@@ -228,11 +348,31 @@
   justify-content: space-between;
   gap: var(--space-3);
   margin-top: var(--space-5);
-  color: #8d8b86;
+  padding-top: var(--space-3);
+  border-top: 1px solid #2c2e34;
+  color: #8b8d94;
   font-size: var(--t-small);
 }
 
 @media (max-width: 860px) {
+  /* Doors become a row you swipe through. */
+  .doors-row {
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 12px var(--gutter) 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .doors-row::-webkit-scrollbar {
+    display: none;
+  }
+  .doors-row li {
+    flex: 0 0 min(42vw, 180px);
+    scroll-snap-align: start;
+  }
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }

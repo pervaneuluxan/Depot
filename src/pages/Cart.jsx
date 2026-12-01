@@ -5,6 +5,8 @@ import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
 import { formatPrice } from '../utils/format';
 import { useTitle } from '../utils/hooks';
+import { roomOf } from '../utils/rooms';
+import Picture from '../components/Picture';
 
 export default function Cart() {
   const { lines: cart, loading: cartLoading, total, setQty, remove } = useCart();
@@ -28,9 +30,9 @@ export default function Cart() {
         <div className="checkout-layout">
           <ul className="line-items">
             {cart.map((item) => (
-              <li key={item.id} className="line-item">
+              <li key={item.id} className="line-item" data-room={roomOf(item)}>
                 <Link to={`/shop_item/${item.link}`} className="line-image" tabIndex={-1} aria-hidden="true">
-                  <img src={item.featured} alt="" width="120" height="120" />
+                  {item.featured && <Picture src={item.featured} sizes="(max-width: 560px) 84px, 112px" />}
                 </Link>
                 <div className="line-info">
                   <h2 className="piece-title">

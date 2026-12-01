@@ -15,7 +15,7 @@ export default function Wishlist() {
 
   const { data, loading, error } = useApi(
     () => (ids ? getBasket(ids) : Promise.resolve({ data: { data: [] } })),
-    [ids]
+    [ids],
   );
   // Unsaving a piece hides it straight away, without waiting for a refetch.
   const items = (data?.data ?? []).filter((item) => wishlistIds.includes(String(item.id)));

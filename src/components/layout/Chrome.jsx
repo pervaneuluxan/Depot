@@ -25,10 +25,10 @@ export function Toast() {
 }
 
 /** Page heading with breadcrumbs and an optional lead paragraph. */
-export function PageIntro({ title, lead, crumbs = [], children }) {
+export function PageIntro({ title, lead, crumbs = [], room, children }) {
   const { t } = useLanguage();
   return (
-    <header className="intro">
+    <header className="intro" data-room={room}>
       <nav aria-label="Breadcrumb">
         <ol className="crumbs">
           <li>
@@ -43,6 +43,22 @@ export function PageIntro({ title, lead, crumbs = [], children }) {
       {lead && <p className="lead">{lead}</p>}
       {children}
     </header>
+  );
+}
+
+/**
+ * Stands in for a page's intro while its content loads, at the same size, so
+ * the real intro replaces it instead of pushing the page down.
+ */
+export function PageSkeleton() {
+  return (
+    <div className="intro skeleton-intro" aria-busy="true">
+      <span className="visually-hidden">Loading…</span>
+      <span className="skeleton skeleton-crumbs" />
+      <span className="skeleton skeleton-title" />
+      <span className="skeleton skeleton-line" />
+      <span className="skeleton skeleton-line skeleton-line--short" />
+    </div>
   );
 }
 

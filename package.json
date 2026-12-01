@@ -13,6 +13,7 @@
     "preview": "vite preview",
     "test": "vitest run && npm test --prefix server",
     "test:client": "vitest run",
+    "images": "npm run images --prefix server",
     "server": "npm start --prefix server",
     "postinstall": "npm install --prefix server"
   },

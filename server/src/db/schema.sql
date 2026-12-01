@@ -56,6 +56,7 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   email      TEXT NOT NULL,
   phone      TEXT NOT NULL,
   message    TEXT NOT NULL,
+  status     TEXT NOT NULL DEFAULT 'new',
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
@@ -70,7 +71,8 @@ CREATE TABLE IF NOT EXISTS orders (
   post_code  TEXT NOT NULL,
   total      REAL NOT NULL,
   status     TEXT NOT NULL DEFAULT 'new',
-  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT
 );
 
 CREATE TABLE IF NOT EXISTS order_items (
@@ -82,3 +84,8 @@ CREATE TABLE IF NOT EXISTS order_items (
   line_total REAL    NOT NULL,
   PRIMARY KEY (order_id, product_id)
 );
+
+-- Lookups by category (shop filters) and by order status. The message-status
+-- index is created in db/index.js, after older databases gain that column.
+CREATE INDEX IF NOT EXISTS idx_post_categories_category ON post_categories (category_id);
+CREATE INDEX IF NOT EXISTS idx_orders_status ON orders (status, id);

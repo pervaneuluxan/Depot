@@ -4,16 +4,27 @@ import { formatDate } from '../utils/format';
 import { useApi, useTitle } from '../utils/hooks';
 import { getPostBySlug, getPostsByType } from '../utils/Models';
 import NotFound from './NotFound';
+import Picture from '../components/Picture';
 
 export default function JournalPost() {
   const { blog_link } = useParams();
   const { data: post, loading, error, notFound } = useApi(() => getPostBySlug(blog_link), [blog_link]);
   const more = useApi(() => getPostsByType('blog', { limit: 4, sort: 'newest' }), []);
-  useTitle(post?.title);
+  useTitle(post?.title, post?.excerpt);
 
   if (notFound || (post && post.type !== 'blog')) return <NotFound />;
-  if (error) return <div className="wrap"><LoadError /></div>;
-  if (loading || !post) return <div className="wrap"><Loading /></div>;
+  if (error)
+    return (
+      <div className="wrap">
+        <LoadError />
+      </div>
+    );
+  if (loading || !post)
+    return (
+      <div className="wrap">
+        <Loading />
+      </div>
+    );
 
   const others = (more.data?.data ?? []).filter((p) => p.id !== post.id).slice(0, 3);
   const gallery = post.metas?.gallery ?? [];
@@ -29,7 +40,13 @@ export default function JournalPost() {
           </p>
         </PageIntro>
 
-        <img className="article-hero" src={post.featured} alt="" width="1920" height="1170" />
+        <Picture
+          className="article-hero"
+          src={post.featured}
+          sizes="(max-width: 1400px) 100vw, 1320px"
+          loading="eager"
+          fetchPriority="high"
+        />
 
         <div className="prose article-body">
           <p className="lead">{post.excerpt}</p>
@@ -39,7 +56,7 @@ export default function JournalPost() {
         {gallery.length > 0 && (
           <div className="article-gallery">
             {gallery.map((src) => (
-              <img key={src} src={src} alt="" loading="lazy" />
+              <Picture key={src} src={src} sizes="(max-width: 560px) 100vw, 440px" />
             ))}
           </div>
         )}
@@ -57,7 +74,7 @@ export default function JournalPost() {
             {others.map((p) => (
               <article key={p.id} className="journal-card">
                 <Link to={`/read_blog/${p.slug}`} className="journal-image" tabIndex={-1} aria-hidden="true">
-                  <img src={p.featured} alt="" loading="lazy" width="1920" height="1170" />
+                  <Picture src={p.featured} sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 440px" />
                 </Link>
                 <p className="caption">{formatDate(p.date)}</p>
                 <h3 className="journal-title">

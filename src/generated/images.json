@@ -1,0 +1,590 @@
+{
+  "/assets/images/about_dispatch_img.jpg": {
+    "w": 800,
+    "h": 466,
+    "widths": [
+      480,
+      800
+    ],
+    "bytes": 17077
+  },
+  "/assets/images/about_slider1.jpg": {
+    "w": 1000,
+    "h": 1500,
+    "widths": [
+      480,
+      960,
+      1000
+    ],
+    "bytes": 72381
+  },
+  "/assets/images/blog_post1.jpg": {
+    "w": 1600,
+    "h": 975,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "bytes": 121496
+  },
+  "/assets/images/blog_post2.jpg": {
+    "w": 1920,
+    "h": 1170,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "bytes": 100428
+  },
+  "/assets/images/blog_post3.jpg": {
+    "w": 1920,
+    "h": 1170,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "bytes": 152720
+  },
+  "/assets/images/blog_post4.jpg": {
+    "w": 1920,
+    "h": 1170,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "bytes": 179579
+  },
+  "/assets/images/blog_post5.jpg": {
+    "w": 1920,
+    "h": 1170,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "bytes": 100321
+  },
+  "/assets/images/blog_post6.jpg": {
+    "w": 1920,
+    "h": 1170,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "bytes": 100591
+  },
+  "/assets/images/blog-single-img-1.jpg": {
+    "w": 800,
+    "h": 509,
+    "widths": [
+      480,
+      800
+    ],
+    "bytes": 31445
+  },
+  "/assets/images/gallery1.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 20812
+  },
+  "/assets/images/gallery10.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 17296
+  },
+  "/assets/images/gallery11.jpg": {
+    "w": 1100,
+    "h": 1100,
+    "widths": [
+      480,
+      960,
+      1100
+    ],
+    "bytes": 88885
+  },
+  "/assets/images/gallery12.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 13233
+  },
+  "/assets/images/gallery13.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 12906
+  },
+  "/assets/images/gallery14.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 25593
+  },
+  "/assets/images/gallery15.jpg": {
+    "w": 1100,
+    "h": 1100,
+    "widths": [
+      480,
+      960,
+      1100
+    ],
+    "bytes": 49089
+  },
+  "/assets/images/gallery16.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 9353
+  },
+  "/assets/images/gallery17.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 13893
+  },
+  "/assets/images/gallery18.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 9750
+  },
+  "/assets/images/gallery19.jpg": {
+    "w": 1100,
+    "h": 1100,
+    "widths": [
+      480,
+      960,
+      1100
+    ],
+    "bytes": 66153
+  },
+  "/assets/images/gallery2.jpg": {
+    "w": 1300,
+    "h": 780,
+    "widths": [
+      480,
+      960,
+      1300
+    ],
+    "bytes": 40526
+  },
+  "/assets/images/gallery20.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 39941
+  },
+  "/assets/images/gallery21.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 19052
+  },
+  "/assets/images/gallery22.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 15396
+  },
+  "/assets/images/gallery23.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 38965
+  },
+  "/assets/images/gallery3.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 11608
+  },
+  "/assets/images/gallery4.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 23446
+  },
+  "/assets/images/gallery5.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 15764
+  },
+  "/assets/images/gallery6.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 9120
+  },
+  "/assets/images/gallery7.jpg": {
+    "w": 1100,
+    "h": 1100,
+    "widths": [
+      480,
+      960,
+      1100
+    ],
+    "bytes": 46831
+  },
+  "/assets/images/gallery8.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 7168
+  },
+  "/assets/images/gallery9.jpg": {
+    "w": 550,
+    "h": 550,
+    "widths": [
+      480,
+      550
+    ],
+    "bytes": 20034
+  },
+  "/assets/images/index_product1.jpg": {
+    "w": 1125,
+    "h": 1125,
+    "widths": [
+      480,
+      960,
+      1125
+    ],
+    "bytes": 60895
+  },
+  "/assets/images/index_product10.jpg": {
+    "w": 1125,
+    "h": 1125,
+    "widths": [
+      480,
+      960,
+      1125
+    ],
+    "bytes": 13933
+  },
+  "/assets/images/index_product11.jpg": {
+    "w": 1125,
+    "h": 1125,
+    "widths": [
+      480,
+      960,
+      1125
+    ],
+    "bytes": 36921
+  },
+  "/assets/images/index_product12.jpg": {
+    "w": 1125,
+    "h": 1125,
+    "widths": [
+      480,
+      960,
+      1125
+    ],
+    "bytes": 18774
+  },
+  "/assets/images/index_product13.jpg": {
+    "w": 1125,
+    "h": 1125,
+    "widths": [
+      480,
+      960,
+      1125
+    ],
+    "bytes": 44809
+  },
+  "/assets/images/index_product14.jpg": {
+    "w": 253,
+    "h": 253,
+    "widths": [
+      253
+    ],
+    "bytes": 3961
+  },
+  "/assets/images/index_product2.jpg": {
+    "w": 1125,
+    "h": 1125,
+    "widths": [
+      480,
+      960,
+      1125
+    ],
+    "bytes": 27805
+  },
+  "/assets/images/index_product3.jpg": {
+    "w": 1125,
+    "h": 1125,
+    "widths": [
+      480,
+      960,
+      1125
+    ],
+    "bytes": 21711
+  },
+  "/assets/images/index_product4.jpg": {
+    "w": 1125,
+    "h": 1125,
+    "widths": [
+      480,
+      960,
+      1125
+    ],
+    "bytes": 16285
+  },
+  "/assets/images/index_product5.jpg": {
+    "w": 1125,
+    "h": 1125,
+    "widths": [
+      480,
+      960,
+      1125
+    ],
+    "bytes": 24096
+  },
+  "/assets/images/index_product6.jpg": {
+    "w": 1125,
+    "h": 1122,
+    "widths": [
+      480,
+      960,
+      1125
+    ],
+    "bytes": 40724
+  },
+  "/assets/images/index_product7.jpg": {
+    "w": 1125,
+    "h": 1125,
+    "widths": [
+      480,
+      960,
+      1125
+    ],
+    "bytes": 32214
+  },
+  "/assets/images/index_product8.jpg": {
+    "w": 1125,
+    "h": 1125,
+    "widths": [
+      480,
+      960,
+      1125
+    ],
+    "bytes": 17666
+  },
+  "/assets/images/index_product9.jpg": {
+    "w": 1125,
+    "h": 1125,
+    "widths": [
+      480,
+      960,
+      1125
+    ],
+    "bytes": 22274
+  },
+  "/assets/images/partner1.png": {
+    "w": 305,
+    "h": 87,
+    "widths": [
+      305
+    ],
+    "bytes": 1460
+  },
+  "/assets/images/partner2.png": {
+    "w": 305,
+    "h": 87,
+    "widths": [
+      305
+    ],
+    "bytes": 1480
+  },
+  "/assets/images/partner3.png": {
+    "w": 305,
+    "h": 87,
+    "widths": [
+      305
+    ],
+    "bytes": 1384
+  },
+  "/assets/images/partner4.png": {
+    "w": 305,
+    "h": 87,
+    "widths": [
+      305
+    ],
+    "bytes": 1943
+  },
+  "/assets/images/related_post1.jpg": {
+    "w": 1600,
+    "h": 975,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "bytes": 61763
+  },
+  "/assets/images/slider_main1.jpg": {
+    "w": 1500,
+    "h": 930,
+    "widths": [
+      480,
+      960,
+      1500
+    ],
+    "bytes": 54074
+  },
+  "/assets/images/slider_main2.jpg": {
+    "w": 1250,
+    "h": 920,
+    "widths": [
+      480,
+      960,
+      1250
+    ],
+    "bytes": 40722
+  },
+  "/assets/images/slider_main3.jpg": {
+    "w": 1075,
+    "h": 920,
+    "widths": [
+      480,
+      960,
+      1075
+    ],
+    "bytes": 32399
+  },
+  "/assets/images/team_member1.jpg": {
+    "w": 800,
+    "h": 697,
+    "widths": [
+      480,
+      800
+    ],
+    "bytes": 55721
+  },
+  "/assets/images/team_member2.jpg": {
+    "w": 800,
+    "h": 697,
+    "widths": [
+      480,
+      800
+    ],
+    "bytes": 66859
+  },
+  "/assets/images/team_member3.jpg": {
+    "w": 800,
+    "h": 697,
+    "widths": [
+      480,
+      800
+    ],
+    "bytes": 31224
+  },
+  "/assets/images/team_member4.jpg": {
+    "w": 800,
+    "h": 697,
+    "widths": [
+      480,
+      800
+    ],
+    "bytes": 52335
+  },
+  "/assets/images/team_member5.jpg": {
+    "w": 800,
+    "h": 697,
+    "widths": [
+      480,
+      800
+    ],
+    "bytes": 59741
+  },
+  "/assets/images/team_member6.jpg": {
+    "w": 800,
+    "h": 697,
+    "widths": [
+      480,
+      800
+    ],
+    "bytes": 43356
+  },
+  "/assets/images/testimonials-img-1.png": {
+    "w": 74,
+    "h": 75,
+    "widths": [
+      74
+    ],
+    "bytes": 4633
+  },
+  "/assets/images/testimonials-img-2.png": {
+    "w": 74,
+    "h": 75,
+    "widths": [
+      74
+    ],
+    "bytes": 4798
+  },
+  "/assets/images/testimonials-img-3.png": {
+    "w": 74,
+    "h": 75,
+    "widths": [
+      74
+    ],
+    "bytes": 4791
+  }
+}

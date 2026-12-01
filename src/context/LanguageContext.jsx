@@ -1,9 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { getTranslate } from '../utils/Models';
-import { readText, writeText } from './storage';
+import { readJson, readText, writeJson, writeText } from './storage';
 
 export const LANGS = ['en', 'az'];
 const LANG_KEY = 'default_lang';
+// The last UI strings seen for each language, shown at once on the next visit
+// so labels don't change (and move things) when the fresh copy arrives.
+const stringsKey = (lang) => `ui_strings_${lang}`;
 
 const LanguageContext = createContext(null);
 
@@ -15,15 +18,20 @@ const initialLang = () => {
 
 export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(initialLang);
-  const [strings, setStrings] = useState({});
+  const [strings, setStrings] = useState(() => readJson(stringsKey(initialLang()), {}));
 
   useEffect(() => {
     writeText(LANG_KEY, lang);
     document.documentElement.lang = lang;
 
     let current = true;
+    setStrings(readJson(stringsKey(lang), {}));
     getTranslate(lang)
-      .then((res) => current && setStrings(res.data))
+      .then((res) => {
+        if (!current || !res.data || typeof res.data !== 'object') return;
+        setStrings(res.data);
+        writeJson(stringsKey(lang), res.data);
+      })
       .catch(() => current && setStrings({}));
     return () => {
       current = false;
@@ -37,13 +45,10 @@ export function LanguageProvider({ children }) {
       for (const [name, value] of Object.entries(vars ?? {})) text = text.replace(`{${name}}`, value);
       return text;
     },
-    [strings]
+    [strings],
   );
 
-  const value = useMemo(
-    () => ({ lang, setLang: (next) => LANGS.includes(next) && setLang(next), t }),
-    [lang, t]
-  );
+  const value = useMemo(() => ({ lang, setLang: (next) => LANGS.includes(next) && setLang(next), t }), [lang, t]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

@@ -1,0 +1,355 @@
+/* ---------- site menu ----------
+   A full-screen panel that grows out of the Menu button as a circle. The big
+   links rise in one after another, then the room tiles pop in. Closing plays
+   it backwards, faster. */
+
+.menu-toggle-icon {
+  position: relative;
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+}
+
+.menu-toggle-icon span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.35s cubic-bezier(0.6, 0, 0.2, 1), top 0.35s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.menu-toggle-icon span:first-child {
+  top: 1px;
+}
+
+.menu-toggle-icon span:last-child {
+  top: 9px;
+}
+
+.menu-toggle:hover .menu-toggle-icon:not([data-open]) span:last-child {
+  transform: scaleX(0.6);
+  transform-origin: left;
+}
+
+/* Inside the open menu the two lines cross into an X. */
+.menu-toggle-icon[data-open='true'] span:first-child,
+.menu-toggle-icon[data-open='true'] span:last-child {
+  top: 5px;
+}
+
+.site-menu[data-state='open'] .menu-toggle-icon[data-open='true'] span:first-child {
+  transform: rotate(45deg);
+}
+
+.site-menu[data-state='open'] .menu-toggle-icon[data-open='true'] span:last-child {
+  transform: rotate(-45deg);
+}
+
+.site-menu {
+  --menu-x: calc(100% - 64px);
+  --menu-y: 38px;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--ink);
+  color: #fff;
+  animation: menu-open 0.7s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+.site-menu[data-state='closing'] {
+  animation: menu-close 0.48s cubic-bezier(0.6, 0, 0.4, 1) both;
+}
+
+@keyframes menu-open {
+  from {
+    clip-path: circle(0 at var(--menu-x) var(--menu-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--menu-x) var(--menu-y));
+  }
+}
+
+@keyframes menu-close {
+  from {
+    clip-path: circle(150vmax at var(--menu-x) var(--menu-y));
+  }
+  to {
+    clip-path: circle(0 at var(--menu-x) var(--menu-y));
+  }
+}
+
+.site-menu :focus-visible {
+  outline-color: var(--lighting);
+}
+
+.site-menu-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.site-menu .menu-toggle {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #fff;
+}
+
+.site-menu .menu-toggle:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+}
+
+.site-menu-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: var(--space-5) var(--space-6);
+  padding-block: var(--space-4) var(--space-5);
+}
+
+/* ---------- the big links ---------- */
+
+.site-menu-links li {
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.site-menu-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  font-size: clamp(3rem, 7.4vw, 6.75rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  transition: opacity 0.25s, gap 0.3s cubic-bezier(0.2, 0.8, 0.3, 1.2);
+}
+
+.site-menu-link-text {
+  display: inline-block;
+  animation: menu-link-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 70ms + 260ms);
+}
+
+@keyframes menu-link-in {
+  from {
+    transform: translateY(105%) rotate(4deg);
+    transform-origin: left bottom;
+  }
+}
+
+/* Each link carries a room colour: a square slides in beside it on hover. */
+.site-menu-links li:nth-child(5n + 1) {
+  --swatch: var(--seating);
+}
+.site-menu-links li:nth-child(5n + 2) {
+  --swatch: var(--lighting);
+}
+.site-menu-links li:nth-child(5n + 3) {
+  --swatch: var(--tables);
+}
+.site-menu-links li:nth-child(5n + 4) {
+  --swatch: var(--tableware);
+}
+.site-menu-links li:nth-child(5n + 5) {
+  --swatch: var(--decor);
+}
+
+.site-menu-links a::before {
+  content: '';
+  flex: none;
+  width: 0;
+  height: 0.62em;
+  border-radius: 0.14em;
+  background: var(--swatch);
+  transition: width 0.3s cubic-bezier(0.2, 0.8, 0.3, 1.2);
+}
+
+.site-menu-links a:hover,
+.site-menu-links a:focus-visible,
+.site-menu-links a.active {
+  gap: 0.22em;
+}
+
+.site-menu-links a:hover::before,
+.site-menu-links a:focus-visible::before,
+.site-menu-links a.active::before {
+  width: 0.62em;
+}
+
+@media (hover: hover) {
+  .site-menu-links:hover a:not(:hover) {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- the side column ---------- */
+
+.site-menu-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: menu-fade-in 0.5s 0.5s ease-out both;
+}
+
+@keyframes menu-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.site-menu-label {
+  margin-bottom: var(--space-2);
+  color: #9a9ca3;
+  font-size: var(--t-label);
+  font-weight: 500;
+}
+
+.site-menu-rooms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.site-menu-rooms li {
+  animation: menu-room-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.3) both;
+  animation-delay: calc(var(--i) * 60ms + 520ms);
+}
+
+.site-menu-rooms li:first-child {
+  grid-column: span 2;
+}
+
+@keyframes menu-room-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(10px);
+  }
+}
+
+.site-menu-rooms a {
+  display: flex;
+  align-items: flex-end;
+  min-height: 76px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--room);
+  color: var(--on-room);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1.3);
+}
+
+.site-menu-rooms a:hover {
+  transform: translateY(-4px) rotate(-1deg);
+}
+
+.site-menu-extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.site-menu-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--t-lead);
+  font-weight: 600;
+}
+
+.site-menu-saved:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-menu-saved-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--tableware);
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+
+.site-menu-langs {
+  display: inline-flex;
+  padding: 4px;
+  border: 1.5px solid #3a3c43;
+  border-radius: 999px;
+}
+
+.site-menu-langs button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #c9cbd1;
+  font-size: var(--t-small);
+  font-weight: 600;
+}
+
+.site-menu-langs button:hover {
+  color: #fff;
+}
+
+.site-menu-langs button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--ink);
+}
+
+.site-menu-visit {
+  color: #9a9ca3;
+  font-size: var(--t-label);
+}
+
+.site-menu-visit p:first-child {
+  color: #fff;
+  font-size: var(--t-body);
+}
+
+/* While closing, the contents leave first so the circle closes on a clean panel. */
+.site-menu[data-state='closing'] .site-menu-body {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+/* ---------- phones and tablets ---------- */
+
+@media (max-width: 900px) {
+  .site-menu-bar {
+    height: 64px;
+  }
+  .site-menu-body {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: var(--space-4);
+    padding-top: var(--space-3);
+  }
+  .site-menu-links a {
+    font-size: clamp(2.6rem, 13vw, 4rem);
+  }
+  .site-menu-rooms a {
+    min-height: 60px;
+    font-size: 1.0625rem;
+  }
+}

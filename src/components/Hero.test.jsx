@@ -12,7 +12,7 @@ const renderHero = () =>
   render(
     <MemoryRouter>
       <Hero slides={slides} />
-    </MemoryRouter>
+    </MemoryRouter>,
   );
 
 test('shows the first slide with its words spaced', () => {

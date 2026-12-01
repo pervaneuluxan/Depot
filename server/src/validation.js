@@ -1,6 +1,5 @@
+import { EMAIL_RE } from '../../shared/formRules.js';
 import { HttpError } from './errors.js';
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function intParam(value, { name, min = 1, max = Number.MAX_SAFE_INTEGER, fallback }) {
   if (value === undefined || value === '') return fallback;
@@ -15,7 +14,14 @@ export function idList(value, name = 'ids') {
   if (typeof value !== 'string' || value.trim() === '') {
     throw new HttpError(400, `"${name}" must be a comma-separated list of ids`);
   }
-  const ids = [...new Set(value.split(',').map((v) => v.trim()).filter(Boolean))];
+  const ids = [
+    ...new Set(
+      value
+        .split(',')
+        .map((v) => v.trim())
+        .filter(Boolean),
+    ),
+  ];
   if (ids.length > 100 || ids.some((id) => !/^\d+$/.test(id))) {
     throw new HttpError(400, `"${name}" must be a comma-separated list of up to 100 ids`);
   }

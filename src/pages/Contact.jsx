@@ -1,88 +1,52 @@
 import { useState } from 'react';
-import { PageIntro } from '../components/layout/Chrome';
+import { CONTACT_RULES } from '../../shared/formRules.js';
+import { ErrorSummary, FormField } from '../components/Form';
+import { PageIntro, PageSkeleton } from '../components/layout/Chrome';
 import { useLanguage } from '../context/LanguageContext';
 import { useApi, useTitle } from '../utils/hooks';
 import { apiErrorMessage, getPage, getPostsByType, sendContactMessage } from '../utils/Models';
+import { useForm } from '../utils/useForm';
 
 const EMPTY = { name: '', email: '', phone: '', message: '' };
 const LABELS = { name: 'Name', email: 'Email', phone: 'Phone', message: 'Message' };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Contact() {
   const { t } = useLanguage();
   const page = useApi(() => getPage('contact'), []);
   const addresses = useApi(() => getPostsByType('address'), []);
-  const [values, setValues] = useState(EMPTY);
-  const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | sent
   const [serverError, setServerError] = useState('');
-  useTitle('Visit');
+  useTitle('Visit', page.data?.content);
 
-  const onChange = (e) => {
-    const { name, value } = e.target;
-    setValues((v) => ({ ...v, [name]: value }));
-    if (errors[name]) setErrors((errs) => ({ ...errs, [name]: undefined }));
-    if (status === 'sent') setStatus('idle');
-  };
+  const form = useForm({
+    initial: EMPTY,
+    rules: CONTACT_RULES,
+    idPrefix: 'contact-',
+    onValid: (values) => {
+      setStatus('sending');
+      setServerError('');
+      sendContactMessage(values)
+        .then(() => {
+          form.reset();
+          setStatus('sent');
+        })
+        .catch((error) => {
+          form.setServerErrors(error?.response?.data?.details);
+          setServerError(apiErrorMessage(error));
+          setStatus('idle');
+        });
+    },
+  });
 
-  const onSubmit = (e) => {
-    e.preventDefault();
-    const found = {};
-    for (const key of Object.keys(EMPTY)) {
-      if (!values[key].trim()) found[key] = `Enter your ${LABELS[key].toLowerCase()}.`;
-    }
-    if (!found.email && !EMAIL_RE.test(values.email.trim())) found.email = 'Enter an email like name@example.com.';
-    setErrors(found);
-    if (Object.keys(found).length > 0) {
-      document.getElementById(`contact-${Object.keys(found)[0]}`)?.focus();
-      return;
-    }
-
-    setStatus('sending');
-    setServerError('');
-    sendContactMessage(values)
-      .then(() => {
-        setValues(EMPTY);
-        setStatus('sent');
-      })
-      .catch((error) => {
-        setServerError(apiErrorMessage(error));
-        setStatus('idle');
-      });
-  };
-
-  const field = (name, props = {}) => (
-    <div className={`field${name === 'message' ? ' span-2' : ''}`}>
-      <label htmlFor={`contact-${name}`}>{LABELS[name]}</label>
-      {name === 'message' ? (
-        <textarea
-          id={`contact-${name}`}
-          name={name}
-          className="input"
-          value={values[name]}
-          onChange={onChange}
-          aria-invalid={errors[name] ? 'true' : undefined}
-          aria-describedby={errors[name] ? `contact-${name}-error` : undefined}
-        />
-      ) : (
-        <input
-          id={`contact-${name}`}
-          name={name}
-          className="input"
-          value={values[name]}
-          onChange={onChange}
-          aria-invalid={errors[name] ? 'true' : undefined}
-          aria-describedby={errors[name] ? `contact-${name}-error` : undefined}
-          {...props}
-        />
-      )}
-      {errors[name] && (
-        <span id={`contact-${name}-error`} className="field-error">
-          {errors[name]}
-        </span>
-      )}
-    </div>
-  );
+  // Hold the page until its intro and contact details are in, so they don't
+  // push the map and form down when they arrive.
+  if ([page, addresses].some((part) => part.loading && !part.data)) {
+    return (
+      <div className="wrap page">
+        <PageSkeleton />
+      </div>
+    );
+  }
 
   return (
     <div className="wrap page">
@@ -123,15 +87,41 @@ export default function Contact() {
 
       <section className="section contact-form">
         <h2 className="heading">Write to us</h2>
-        <form onSubmit={onSubmit} noValidate>
+        <form onSubmit={form.handleSubmit} noValidate onChange={() => status === 'sent' && setStatus('idle')}>
+          <ErrorSummary form={form} labels={LABELS} />
           <div className="form-grid">
-            {field('name', { autoComplete: 'name' })}
-            {field('email', { type: 'email', autoComplete: 'email' })}
-            {field('phone', { type: 'tel', autoComplete: 'tel' })}
-            {field('message')}
+            <FormField form={form} name="name" label={LABELS.name} autoComplete="name" maxLength={120} />
+            <FormField
+              form={form}
+              name="email"
+              label={LABELS.email}
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              maxLength={200}
+            />
+            <FormField
+              form={form}
+              name="phone"
+              label={LABELS.phone}
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              maxLength={40}
+              hint="With the country code, like +994 50 123 45 67."
+            />
+            <FormField
+              form={form}
+              name="message"
+              label={LABELS.message}
+              as="textarea"
+              className="span-2"
+              hint="An order number, a piece you're asking about, or the room you're furnishing all help."
+              counter={{ max: 5000 }}
+            />
           </div>
           {serverError && (
-            <p className="field-error" role="alert">
+            <p className="field-error form-error" role="alert">
               {serverError}
             </p>
           )}

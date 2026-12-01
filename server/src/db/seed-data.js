@@ -1,3 +1,5 @@
+import { slugify } from '../slug.js';
+
 // Starter content for a fresh database. Image paths point at files the
 // frontend already serves from public/assets/images.
 
@@ -5,8 +7,6 @@ const img = (name) => `/assets/images/${name}`;
 const lorem =
   'Vestibulum ultricies aliquam convallis. Maecenas ut tellus mi. Proin tincidunt, lectus eu volutpat mattis, ante metus lacinia tellus, vitae condimentum nulla enim bibendum nibh.';
 
-const slugify = (text) =>
-  text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const day = 24 * 60 * 60 * 1000;
 const isoDate = (offsetDays) => new Date(Date.now() + offsetDays * day).toISOString().slice(0, 10);
@@ -136,7 +136,7 @@ export const simplePosts = [
     type: 'slide',
     title: ['New season collection', 'Crafted to last', 'Comfort, reimagined'][n - 1],
     excerpt: 'Discover furniture designed for the way you live.',
-    featured: img(`slider_main${n}.png`),
+    featured: img(`slider_main${n}.jpg`),
   })),
   ...[1, 2, 3, 4].map((n) => ({ type: 'partner', title: `Partner ${n}`, featured: img(`partner${n}.png`) })),
   ...Array.from({ length: 23 }, (_, i) => ({
@@ -211,6 +211,12 @@ export const translations = {
   en: {
     home_title: 'Home',
     add_to_cart: 'Add to cart',
+    sale: 'Sale',
+    shop_by_room: 'Shop by room',
+    popular_now: 'Popular right now',
+    walk_into_room: 'Walk into a room',
+    piece: 'piece',
+    pieces: 'pieces',
     added_to_cart: 'Added to your cart',
     save: 'Save',
     saved: 'Saved',
@@ -245,6 +251,12 @@ export const translations = {
   az: {
     home_title: 'Ana səhifə',
     add_to_cart: 'Səbətə əlavə et',
+    sale: 'Endirim',
+    shop_by_room: 'Otaqlar üzrə',
+    popular_now: 'İndi populyar',
+    walk_into_room: 'Otağa keçin',
+    piece: 'əşya',
+    pieces: 'əşya',
     added_to_cart: 'Səbətə əlavə edildi',
     save: 'Yadda saxla',
     saved: 'Yadda saxlanıb',

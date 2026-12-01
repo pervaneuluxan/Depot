@@ -42,14 +42,22 @@ export function CartProvider({ children }) {
     };
   }, [ids]);
 
-  const { lines, total, count } = useMemo(() => buildCartLines(state.items, products), [state.items, products]);
+  const {
+    lines,
+    total,
+    count: pricedCount,
+  } = useMemo(() => buildCartLines(state.items, products), [state.items, products]);
+  // Until product data arrives, count what's stored, so the header badge shows
+  // the right number straight away instead of appearing late.
+  const storedCount = useMemo(() => Object.values(state.items).reduce((sum, qty) => sum + qty, 0), [state.items]);
+  const count = loading && products.length === 0 ? storedCount : pricedCount;
 
   const add = useCallback(
     (productId, qty = 1) => {
       dispatch({ type: 'added', productId, qty });
       notify(t('added_to_cart', 'Added to your cart'), { to: '/cart', label: t('cart', 'Cart') });
     },
-    [notify, t]
+    [notify, t],
   );
   const setQty = useCallback((productId, qty) => dispatch({ type: 'quantitySet', productId, qty }), []);
   const remove = useCallback((productId) => dispatch({ type: 'removed', productId }), []);
@@ -57,7 +65,7 @@ export function CartProvider({ children }) {
 
   const value = useMemo(
     () => ({ lines, total, count, loading, add, setQty, remove, clear }),
-    [lines, total, count, loading, add, setQty, remove, clear]
+    [lines, total, count, loading, add, setQty, remove, clear],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

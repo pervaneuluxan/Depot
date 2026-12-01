@@ -1,5 +1,8 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
+import { roomAt } from '../utils/rooms';
+import Picture from './Picture';
+import { HERO_SIZES } from '../utils/lcp';
 
 const SLIDE_MS = 6500;
 
@@ -44,6 +47,17 @@ export default function Hero({ slides }) {
   const autoplay = count > 1 && !reducedMotion;
   const paused = !autoplay || userPaused || hovering || focused || hidden;
 
+  // Only the slide on show and the next one are downloaded; later photos load
+  // as the carousel reaches them, so the first paint isn't waiting on all of them.
+  const [wanted, setWanted] = useState(() => new Set([0, 1]));
+  useEffect(() => {
+    setWanted((prev) => {
+      const next = (index + 1) % Math.max(count, 1);
+      if (prev.has(index) && prev.has(next)) return prev;
+      return new Set([...prev, index, next]);
+    });
+  }, [index, count]);
+
   const go = useCallback((step) => setIndex((i) => (i + step + count) % count), [count]);
 
   useEffect(() => {
@@ -78,6 +92,7 @@ export default function Hero({ slides }) {
       aria-roledescription="carousel"
       aria-label="Featured rooms"
       data-paused={paused}
+      data-room={roomAt(current)}
       style={{ '--slide-ms': `${SLIDE_MS}ms` }}
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
@@ -85,88 +100,92 @@ export default function Hero({ slides }) {
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocused(false)}
       onKeyDown={onKeyDown}
     >
-      <div className="hero-stage" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
-        {slides.map((s, i) => (
-          <img
-            key={s.id}
-            src={s.featured}
-            alt=""
-            className="hero-image"
-            data-active={i === current}
-            draggable="false"
-            width="1500"
-            height="930"
-          />
-        ))}
-      </div>
-
-      <div
-        className="hero-text"
-        key={slide.id}
-        aria-live={paused ? 'polite' : 'off'}
-        aria-roledescription="slide"
-        aria-label={`${current + 1} of ${count}`}
-      >
-        <h1 className="hero-title">
-          {slide.title.split(' ').map((word, i) => (
-            <Fragment key={`${word}-${i}`}>
-              {i > 0 && ' '}
-              <span className="hero-word">
-                <span style={{ '--i': i }}>{word}</span>
-              </span>
-            </Fragment>
-          ))}
-        </h1>
-        <div className="hero-caption">
-          <p>{slide.excerpt}</p>
-          <Link to="/shop" className="text-link">
-            Shop the collection
-          </Link>
-        </div>
-      </div>
-
-      {count > 1 && (
-        <div className="hero-controls">
-          <ol className="hero-steps">
-            {slides.map((s, i) => (
-              <li key={s.id}>
-                <button
-                  type="button"
-                  className="hero-step"
-                  aria-current={i === current ? 'true' : undefined}
-                  data-state={i < current ? 'done' : i === current ? 'active' : 'next'}
-                  onClick={() => setIndex(i)}
-                >
-                  <span className="hero-step-line">
-                    {i === current && (
-                      <span
-                        key={`${current}-${autoplay}`}
-                        className="hero-step-fill"
-                        data-animate={autoplay}
-                        onAnimationEnd={() => go(1)}
-                      />
-                    )}
-                  </span>
-                  <span className="hero-step-label">{s.title}</span>
-                </button>
-              </li>
+      <div className="hero-panel">
+        <div
+          className="hero-text"
+          key={slide.id}
+          aria-live={paused ? 'polite' : 'off'}
+          aria-roledescription="slide"
+          aria-label={`${current + 1} of ${count}`}
+        >
+          <h1 className="hero-title">
+            {slide.title.split(' ').map((word, i) => (
+              <Fragment key={`${word}-${i}`}>
+                {i > 0 && ' '}
+                <span className="hero-word">
+                  <span style={{ '--i': i }}>{word}</span>
+                </span>
+              </Fragment>
             ))}
-          </ol>
-          <div className="hero-buttons">
-            <button type="button" className="plain-button" onClick={() => go(-1)} aria-label="Previous slide">
-              Previous
-            </button>
-            <button type="button" className="plain-button" onClick={() => go(1)} aria-label="Next slide">
-              Next
-            </button>
-            {autoplay && (
-              <button type="button" className="plain-button" onClick={() => setUserPaused((p) => !p)}>
-                {userPaused ? 'Play' : 'Pause'}
-              </button>
-            )}
+          </h1>
+          <div className="hero-caption">
+            <p>{slide.excerpt}</p>
+            <Link to="/shop" className="hero-cta">
+              Shop the collection
+            </Link>
           </div>
         </div>
-      )}
+
+        {count > 1 && (
+          <div className="hero-controls">
+            <ol className="hero-steps">
+              {slides.map((s, i) => (
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    className="hero-step"
+                    aria-current={i === current ? 'true' : undefined}
+                    data-state={i < current ? 'done' : i === current ? 'active' : 'next'}
+                    onClick={() => setIndex(i)}
+                  >
+                    <span className="hero-step-line">
+                      {i === current && (
+                        <span
+                          key={`${current}-${autoplay}`}
+                          className="hero-step-fill"
+                          data-animate={autoplay}
+                          onAnimationEnd={() => go(1)}
+                        />
+                      )}
+                    </span>
+                    <span className="hero-step-label">{s.title}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <div className="hero-buttons">
+              <button type="button" className="plain-button" onClick={() => go(-1)} aria-label="Previous slide">
+                Previous
+              </button>
+              <button type="button" className="plain-button" onClick={() => go(1)} aria-label="Next slide">
+                Next
+              </button>
+              {autoplay && (
+                <button type="button" className="plain-button" onClick={() => setUserPaused((p) => !p)}>
+                  {userPaused ? 'Play' : 'Pause'}
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="hero-stage" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
+        {slides.map((s, i) =>
+          wanted.has(i) ? (
+            <Picture
+              key={s.id}
+              src={s.featured}
+              sizes={HERO_SIZES}
+              className="hero-image"
+              data-active={i === current}
+              draggable="false"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchPriority={i === 0 ? 'high' : 'low'}
+            />
+          ) : null,
+        )}
+      </div>
     </section>
   );
 }

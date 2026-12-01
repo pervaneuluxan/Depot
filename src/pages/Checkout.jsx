@@ -1,71 +1,65 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { ORDER_RULES } from '../../shared/formRules.js';
+import { ErrorSummary, FormField } from '../components/Form';
 import { Loading, PageIntro } from '../components/layout/Chrome';
 import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
 import { formatPrice } from '../utils/format';
 import { useTitle } from '../utils/hooks';
-import { apiErrorMessage, placeOrder } from '../utils/Models';
+import { apiErrorMessage, clearApiCache, placeOrder } from '../utils/Models';
+import { useForm } from '../utils/useForm';
 
 const EMPTY = { firstName: '', lastName: '', email: '', phone: '', company: '', country: 'Azerbaijan', postCode: '' };
 
 const FIELDS = [
-  ['firstName', 'First name', { autoComplete: 'given-name' }],
-  ['lastName', 'Last name', { autoComplete: 'family-name' }],
-  ['email', 'Email', { type: 'email', autoComplete: 'email' }],
-  ['phone', 'Phone', { type: 'tel', autoComplete: 'tel' }],
-  ['country', 'Country', { autoComplete: 'country-name' }],
-  ['postCode', 'Postcode', { autoComplete: 'postal-code' }],
-  ['company', 'Company (optional)', { autoComplete: 'organization', optional: true, span: true }],
+  ['firstName', 'First name', { autoComplete: 'given-name', maxLength: 80 }],
+  ['lastName', 'Last name', { autoComplete: 'family-name', maxLength: 80 }],
+  ['email', 'Email', { type: 'email', inputMode: 'email', autoComplete: 'email', maxLength: 200 }],
+  [
+    'phone',
+    'Phone',
+    { type: 'tel', inputMode: 'tel', autoComplete: 'tel', maxLength: 40, hint: 'We call to arrange delivery.' },
+  ],
+  ['country', 'Country', { autoComplete: 'country-name', maxLength: 80 }],
+  ['postCode', 'Postcode', { autoComplete: 'postal-code', maxLength: 20, hint: 'For example AZ1000.' }],
+  ['company', 'Company', { autoComplete: 'organization', maxLength: 120, className: 'span-2' }],
 ];
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function validate(values) {
-  const errors = {};
-  for (const [name, label, opts] of FIELDS) {
-    if (!opts.optional && !values[name].trim()) errors[name] = `Enter your ${label.toLowerCase()}.`;
-  }
-  if (!errors.email && !EMAIL_RE.test(values.email.trim())) errors.email = 'Enter an email like name@example.com.';
-  return errors;
-}
+const LABELS = Object.fromEntries(FIELDS.map(([name, label]) => [name, label]));
 
 export default function Checkout() {
   const { lines: cart, loading: cartLoading, total, clear: clearCart } = useCart();
   const { t } = useLanguage();
-  const [values, setValues] = useState(EMPTY);
-  const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState('');
   const [order, setOrder] = useState(null);
   useTitle(t('checkout', 'Checkout'));
 
-  const onChange = (e) => {
-    const { name, value } = e.target;
-    setValues((v) => ({ ...v, [name]: value }));
-    if (errors[name]) setErrors((errs) => ({ ...errs, [name]: undefined }));
-  };
-
-  const onSubmit = (e) => {
-    e.preventDefault();
-    const found = validate(values);
-    setErrors(found);
-    if (Object.keys(found).length > 0) {
-      document.getElementById(Object.keys(found)[0])?.focus();
-      return;
-    }
-    setSubmitting(true);
-    setServerError('');
-    placeOrder(values, cart.map((item) => ({ productId: item.id, qty: item.qty })))
-      .then((res) => {
-        setOrder(res.data);
-        clearCart();
-        setValues(EMPTY);
-        window.scrollTo({ top: 0 });
-      })
-      .catch((error) => setServerError(apiErrorMessage(error)))
-      .finally(() => setSubmitting(false));
-  };
+  const form = useForm({
+    initial: EMPTY,
+    rules: ORDER_RULES,
+    onValid: (customer) => {
+      setSubmitting(true);
+      setServerError('');
+      placeOrder(
+        customer,
+        cart.map((item) => ({ productId: item.id, qty: item.qty })),
+      )
+        .then((res) => {
+          setOrder(res.data);
+          clearCart();
+          form.reset();
+          // Stock just changed, so product lists must be fetched fresh.
+          clearApiCache();
+          window.scrollTo({ top: 0 });
+        })
+        .catch((error) => {
+          form.setServerErrors(error?.response?.data?.details);
+          setServerError(apiErrorMessage(error));
+        })
+        .finally(() => setSubmitting(false));
+    },
+  });
 
   if (order) {
     return (
@@ -99,29 +93,20 @@ export default function Checkout() {
         </div>
       ) : (
         <div className="checkout-layout">
-          <form id="order-form" className="checkout-form" onSubmit={onSubmit} noValidate>
+          <form id="order-form" className="checkout-form" onSubmit={form.handleSubmit} noValidate>
             <h2 className="heading">Your details</h2>
+            <ErrorSummary form={form} labels={LABELS} />
             <div className="form-grid">
-              {FIELDS.map(([name, label, { optional, span, ...attrs }]) => (
-                <div key={name} className={`field${span ? ' span-2' : ''}`}>
-                  <label htmlFor={name}>{label}</label>
-                  <input
-                    id={name}
-                    name={name}
-                    className="input"
-                    value={values[name]}
-                    onChange={onChange}
-                    aria-invalid={errors[name] ? 'true' : undefined}
-                    aria-describedby={errors[name] ? `${name}-error` : undefined}
-                    required={!optional}
-                    {...attrs}
-                  />
-                  {errors[name] && (
-                    <span id={`${name}-error`} className="field-error">
-                      {errors[name]}
-                    </span>
-                  )}
-                </div>
+              {FIELDS.map(([name, label, { hint, className, ...attrs }]) => (
+                <FormField
+                  key={name}
+                  form={form}
+                  name={name}
+                  label={label}
+                  hint={hint}
+                  className={className}
+                  {...attrs}
+                />
               ))}
             </div>
             <p className="caption checkout-note">

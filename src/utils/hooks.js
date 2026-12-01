@@ -33,8 +33,26 @@ export function useApi(load, deps) {
   return state;
 }
 
-export function useTitle(title) {
+const metaTag = (selector) => (typeof document === 'undefined' ? null : document.head.querySelector(selector));
+const DEFAULT_DESCRIPTION = metaTag('meta[name="description"]')?.content ?? '';
+
+function setMeta(selector, value) {
+  const tag = metaTag(selector);
+  if (tag) tag.setAttribute('content', value);
+}
+
+/**
+ * Sets the tab title and, for pages that have one, the description used by
+ * search results and link previews. Pages without a description fall back to
+ * the site's own.
+ */
+export function useTitle(title, description) {
   useEffect(() => {
-    document.title = title ? `${title} — Depot` : 'Depot';
-  }, [title]);
+    const full = title ? `${title} — Depot` : 'Depot — furniture, lighting and objects';
+    const text = description?.trim() || DEFAULT_DESCRIPTION;
+    document.title = full;
+    setMeta('meta[name="description"]', text);
+    setMeta('meta[property="og:title"]', full);
+    setMeta('meta[property="og:description"]', text);
+  }, [title, description]);
 }

@@ -1,10 +1,11 @@
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
-import { LoadError, Loading, PageIntro } from '../components/layout/Chrome';
+import { LoadError, Loading, PageIntro, PageSkeleton } from '../components/layout/Chrome';
 import ProductCard from '../components/ProductCard';
 import { useApi, useTitle } from '../utils/hooks';
 import { getCategories, getPage, getPostsByType } from '../utils/Models';
+import { ROOM_SLUGS } from '../utils/rooms';
+import { SHOP_PER_PAGE, shopQuery } from '../utils/listQueries';
 
-const PER_PAGE = 9;
 const SORT_OPTIONS = [
   ['default', 'Featured'],
   ['newest', 'Newest'],
@@ -18,19 +19,26 @@ export default function Shop() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const category = searchParams.get('category') || '';
-  const sort = SORT_OPTIONS.some(([key]) => key === searchParams.get('sort')) ? searchParams.get('sort') : 'default';
-  const currentPage = Math.max(parseInt(page, 10) || 1, 1);
+  const query = shopQuery(page, searchParams);
+  const category = query.category ?? '';
+  const sort = query.sort;
+  const currentPage = query.page;
 
   const intro = useApi(() => getPage('shop'), []);
   const categories = useApi(() => getCategories('product'), []);
-  const products = useApi(
-    () => getPostsByType('product', { limit: PER_PAGE, page: currentPage, sort, category: category || undefined }),
-    [currentPage, sort, category]
-  );
+  const products = useApi(() => getPostsByType('product', query), [currentPage, sort, category]);
 
   const activeCategory = categories.data?.find((c) => c.slug === category);
-  useTitle(activeCategory ? activeCategory.title : 'Shop');
+  useTitle(activeCategory ? activeCategory.title : 'Shop', activeCategory ? null : intro.data?.content);
+
+  // Hold the page until its intro is in, so the text doesn't push the page down when it arrives.
+  if ([intro, categories].some((part) => part.loading && !part.data)) {
+    return (
+      <div className="wrap page">
+        <PageSkeleton />
+      </div>
+    );
+  }
 
   // Keeps the active filters when changing page, and resets to page 1 when filters change.
   const shopUrl = ({ toPage = 1, toCategory = category, toSort = sort } = {}) => {
@@ -42,7 +50,7 @@ export default function Shop() {
   };
 
   const total = products.data?.total ?? 0;
-  const pageCount = Math.max(1, Math.ceil(total / PER_PAGE));
+  const pageCount = Math.max(1, Math.ceil(total / SHOP_PER_PAGE));
 
   return (
     <div className="wrap page">
@@ -50,6 +58,7 @@ export default function Shop() {
         title={activeCategory ? activeCategory.title : intro.data?.title || 'Shop'}
         lead={activeCategory ? null : intro.data?.content}
         crumbs={activeCategory ? [{ label: 'Shop', to: '/shop' }] : []}
+        room={ROOM_SLUGS.includes(activeCategory?.slug) ? activeCategory.slug : undefined}
       />
 
       <div className="filters">
@@ -62,7 +71,11 @@ export default function Shop() {
             </li>
             {(categories.data ?? []).map((c) => (
               <li key={c.slug}>
-                <Link to={shopUrl({ toCategory: c.slug })} aria-current={category === c.slug ? 'true' : undefined}>
+                <Link
+                  to={shopUrl({ toCategory: c.slug })}
+                  aria-current={category === c.slug ? 'true' : undefined}
+                  data-room={ROOM_SLUGS.includes(c.slug) ? c.slug : undefined}
+                >
                   {c.title}
                 </Link>
               </li>
@@ -100,8 +113,14 @@ export default function Shop() {
             {total} {total === 1 ? 'piece' : 'pieces'}
           </p>
           <div className="grid" aria-busy={products.loading}>
-            {products.data.data.map((item) => (
-              <ProductCard key={item.id} item={item} />
+            {products.data.data.map((item, i) => (
+              <ProductCard
+                key={item.id}
+                item={item}
+                showRoom={!activeCategory}
+                // The first row is on screen at once; the first photo is usually the largest thing painted.
+                priority={i === 0 ? 'high' : i < 3 ? 'eager' : undefined}
+              />
             ))}
           </div>
         </>

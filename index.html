@@ -2,23 +2,42 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#E4E3DF" />
-    <meta name="description" content="Depot — a furniture showroom. A small, changing selection of furniture, lighting and objects." />
-    <link rel="apple-touch-icon" href="/logo192.png" />
-    <title>Depot</title>
+    <title>Depot — furniture, lighting and objects</title>
+    <meta name="description" content="Depot is a furniture showroom in Baku. A small, changing selection of furniture, lighting and objects, shown room by room." />
+    <meta name="theme-color" content="#f4f4f0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Depot" />
+
+    <!-- Sharing previews. VITE_SITE_URL (in .env) makes the image URL absolute, which link previews require. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Depot" />
+    <meta property="og:title" content="Depot — furniture, lighting and objects" />
+    <meta property="og:description" content="A small, changing selection of furniture, lighting and objects, shown room by room." />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Depot logo beside five coloured doorways, one for each room." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- The site font is served locally (src/styles/fonts.css). Preloading the
+         Latin file lets it download alongside the scripts instead of after them. -->
     <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap"
+      rel="preload"
+      href="/fonts/bricolage-grotesque-latin-5.3.0.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>Depot needs JavaScript to show the shop. Turn it on and reload the page.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

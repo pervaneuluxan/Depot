@@ -17,7 +17,7 @@ const customer = {
   firstName: 'Test',
   lastName: 'Buyer',
   email: 'buyer@example.test',
-  phone: '000',
+  phone: '+994 50 000 00 00',
   country: 'AZ',
   company: '',
   postCode: 'AZ1000',
@@ -85,7 +85,7 @@ describe('contact form', () => {
   test('stores a valid message', async () => {
     await api
       .post('/api/contact')
-      .send({ name: 'A', email: 'a@example.test', phone: '1', message: 'Hi' })
+      .send({ name: 'A', email: 'a@example.test', phone: '+994 55 000 00 00', message: 'Hello, a question about the bench.' })
       .expect(201);
     assert.equal(db.prepare('SELECT COUNT(*) AS n FROM contact_messages').get().n, 1);
   });

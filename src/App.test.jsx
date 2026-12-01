@@ -70,7 +70,7 @@ test('checkout sends the cart items and shows the confirmation', async () => {
   fill('First name', 'Test');
   fill('Last name', 'Buyer');
   fill('Email', 'buyer@example.test');
-  fill('Phone', '000');
+  fill('Phone', '+994 50 123 45 67');
   fill('Postcode', 'AZ1000');
   fireEvent.click(screen.getByRole('button', { name: 'Place order' }));
 

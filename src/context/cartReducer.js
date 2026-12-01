@@ -65,6 +65,7 @@ export function buildCartLines(items, products) {
         featured: p.featured,
         link: p.slug,
         metas: p.metas,
+        categories: p.categories,
         has_discount: p.has_discount,
         price: p.price,
         discount_price: p.discount_price,
